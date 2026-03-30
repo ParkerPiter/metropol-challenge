@@ -1,0 +1,151 @@
+/* ─── Reset y base ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* ─── Tarjeta del formulario ────────────────────────────────────────── */
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  padding: 36px 40px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.card h1 {
+  font-size: 1.4rem;
+  color: #1a1a2e;
+  margin-bottom: 28px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Grupos de campos ──────────────────────────────────────────────── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.field-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+/* ─── Inputs y select ───────────────────────────────────────────────── */
+.field-group input,
+.field-group select {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  /* Evitar estilo de autocompletar en Chrome */
+  background-color: #fff;
+  color: #222;
+  /* Asegura apariencia consistente en Safari */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Restaura la flecha del select cuando se elimina appearance */
+.field-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23666' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: #4a6cf7;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+}
+
+/* ─── Fila de botones ───────────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn-row button {
+  flex: 1;
+  padding: 11px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+/* Botón Cancelar */
+#btnCancelar {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+#btnCancelar:hover {
+  background-color: #c8c8c8;
+}
+
+/* Botón Enviar */
+#btnEnviar {
+  background-color: #4a6cf7;
+  color: #fff;
+}
+
+#btnEnviar:hover {
+  background-color: #3558d6;
+}
+
+#btnEnviar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Panel de respuesta del servidor ────────────────────────────────── */
+
+/* Estado base: oculto hasta que script.js lo reactive */
+.panel-respuesta {
+  display: none;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* Mensaje de éxito: fondo verde suave */
+.panel-respuesta--exito {
+  background-color: #e6f4ea;
+  color: #2d6a4f;
+  border: 1px solid #b7dfca;
+}
+
+/* Mensaje de error: fondo rojo suave */
+.panel-respuesta--error {
+  background-color: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c6c6;
+}

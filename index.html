@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario de Registro</title>
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="card">
+    <h1>Formulario de Registro</h1>
+
+    <!--
+      action="#" es un placeholder; el envío real se realiza mediante fetch().
+      El atributo method="post" es declarativo; fetch() sobreescribe el comportamiento nativo.
+    -->
+    <form id="registroForm" method="post" action="#" novalidate>
+
+      <!-- Campo: Nombre -->
+      <div class="field-group">
+        <label for="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Ingrese su nombre"
+          autocomplete="given-name"
+        />
+      </div>
+
+      <!-- Campo: Apellido -->
+      <div class="field-group">
+        <label for="apellido">Apellido</label>
+        <input
+          type="text"
+          id="apellido"
+          name="apellido"
+          placeholder="Ingrese su apellido"
+          autocomplete="family-name"
+        />
+      </div>
+
+      <!-- Campo: DNI -->
+      <div class="field-group">
+        <label for="dni">DNI</label>
+        <input
+          type="text"
+          id="dni"
+          name="dni"
+          placeholder="Ingrese su DNI (solo números)"
+          autocomplete="off"
+          inputmode="numeric"
+        />
+      </div>
+
+      <!-- Campo: Sexo -->
+      <div class="field-group">
+        <label for="sexo">Sexo</label>
+        <!--
+          La primera opción tiene value="" y disabled/selected para que
+          actúe como placeholder visible sin ser un valor seleccionable.
+          Esto evita que el select tenga un valor por defecto válido.
+        -->
+        <select id="sexo" name="sexo">
+          <option value="" disabled selected>-- Seleccione --</option>
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+        </select>
+      </div>
+
+      <!-- Campo: Mail -->
+      <div class="field-group">
+        <label for="mail">Mail</label>
+        <input
+          type="email"
+          id="mail"
+          name="mail"
+          placeholder="ejemplo@dominio.com"
+          autocomplete="email"
+        />
+      </div>
+
+      <!-- Botones -->
+      <div class="btn-row">
+        <!-- type="button" evita que el click dispare el submit nativo del formulario -->
+        <button type="button" id="btnCancelar">Cancelar</button>
+        <button type="button" id="btnEnviar">Enviar</button>
+      </div>
+
+      <!--
+        Panel de respuesta del servidor.
+        Permanece oculto (display:none via CSS) y se hace visible desde
+        script.js mediante mostrarRespuesta() tras cada intento de envío.
+        Las clases panel-respuesta--exito y panel-respuesta--error
+        aplican el color correspondiente al mensaje.
+      -->
+      <div id="panelRespuesta" class="panel-respuesta" role="alert" aria-live="polite"></div>
+
+    </form>
+  </div>
+
+  <!--
+    Script externo cargado con defer: el navegador descarga el archivo
+    en paralelo con el HTML y lo ejecuta una vez que el DOM está listo,
+    sin bloquear el renderizado de la página.
+  -->
+  <script src="script.js" defer></script>
+</body>
+</html>

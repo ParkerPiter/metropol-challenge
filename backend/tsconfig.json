@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    /* ── Destino de compilación ──────────────────────────────────────────
+       target: versión de JS a generar. ES2020 es ampliamente compatible
+       con Node.js 14+ y soporta async/await de forma nativa.             */
+    "target": "ES2020",
+
+    /* ── Sistema de módulos ──────────────────────────────────────────────
+       module: CommonJS es el estándar de Node.js para require/exports.   */
+    "module": "commonjs",
+
+    /* ── Directorio de salida ────────────────────────────────────────────
+       outDir: carpeta donde se depositarán los archivos .js compilados.  */
+    "outDir": "./dist",
+
+    /* ── Directorio raíz de fuentes ──────────────────────────────────────
+       rootDir: carpeta que contiene los archivos .ts fuente.             */
+    "rootDir": "./src",
+
+    /* ── Verificaciones estrictas ────────────────────────────────────────
+       strict: activa todas las comprobaciones de tipo estrictas de TS,
+       incluyendo strictNullChecks, noImplicitAny, etc.                   */
+    "strict": true,
+
+    /* ── Interoperabilidad con módulos CommonJS ───────────────────────────
+       esModuleInterop: permite usar import x from 'x' en lugar de
+       import * as x from 'x' para módulos que usan module.exports.       */
+    "esModuleInterop": true,
+
+    /* ── Resolución de módulos ───────────────────────────────────────────
+       moduleResolution: estrategia de búsqueda de módulos (Node.js).     */
+    "moduleResolution": "node",
+
+    /* ── Tipos de librerías incluidas ────────────────────────────────────
+       lib: conjunto de definiciones de tipos estándar disponibles.       */
+    "lib": ["ES2020"],
+
+    /* ── Declaraciones de tipos ──────────────────────────────────────────
+       skipLibCheck: omite la verificación de .d.ts en node_modules para
+       acelerar la compilación sin sacrificar seguridad en el código propio. */
+    "skipLibCheck": true,
+
+    /* ── Consistencia entre sistemas de archivos ─────────────────────────
+       forceConsistentCasingInFileNames: evita problemas en sistemas de
+       archivos case-insensitive (Windows) vs case-sensitive (Linux).     */
+    "forceConsistentCasingInFileNames": true,
+
+    /* ── Source maps ─────────────────────────────────────────────────────
+       sourceMap: genera archivos .map para facilitar la depuración
+       relacionando el JS compilado con el TS original.                   */
+    "sourceMap": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
